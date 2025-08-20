@@ -1,0 +1,14 @@
+# Java / Maven / IntelliJ
+target/
+out/
+*.log
+*.iml
+.idea/
+.settings/
+.classpath
+.project
+.DS_Store
+.mvn/wrapper/maven-wrapper.jar
+*.swp
+# OS
+Thumbs.db

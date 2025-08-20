@@ -1,0 +1,18 @@
+-- V1: create users and topics tables
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(120) NOT NULL UNIQUE,
+    password VARCHAR(200) NOT NULL,
+    role VARCHAR(30) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS topics (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(150) NOT NULL,
+    message VARCHAR(4000) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) NOT NULL,
+    author VARCHAR(120) NOT NULL,
+    course VARCHAR(120) NOT NULL,
+    CONSTRAINT uk_topic_title_message UNIQUE (title, message)
+) ENGINE=InnoDB;
